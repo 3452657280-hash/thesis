@@ -6,7 +6,7 @@ scope: local
 
 # Coze 智能体类毕业设计：经验与踩坑
 
-来源项目：`基于大语言模型智能体的法律咨询系统的设计与实现`（原题“基于Coze智能体……”，2026-11-11 按导师要求改题；2027届 江西应用科技学院 智能科学与技术）。工作区：`桌面\论文`。
+来源项目：`基于大语言模型智能体的法律咨询系统的设计与实现`（原题“基于Coze智能体……”，2026-11-11 按导师要求改题；2027届 江西应用科技学院 智能科学与技术）。工作区：`D:\projects\论文`。
 本文件的可见副本：工作区根目录 `论文Skill_coze-agent-thesis.md`（以 `.vio/skills/coze-agent-thesis.md` 为准，改动后同步副本）。
 
 ## 0. 项目文件地图（复用时先看）
@@ -96,7 +96,7 @@ scope: local
 - `系统启动与使用说明.md`：一键启动、手动启动、账号（user1/lawyer1 123456，admin/admin123）、功能用法、演示建议、常见问题。写之前实际启动一次验证（后端约15秒、前端约3秒）。
 
 ## 9. 讲解视频（explainer-video skill）
-- 工程在 `video/`：从全局 skill 的 template 复制。**Companion 内嵌 Python 没有 venv 模块**，用 `C:\Users\uig42036\AppData\Local\Programs\Python\Python313\python.exe -m venv .venv`；`setup_env.cmd` 在 cmd 中中文注释乱码会失败，直接手动执行其命令。
+- 工程在 `video/`：从全局 skill 的 template 复制。**Companion 内嵌 Python 没有 venv 模块**，用 `C:\Users\uih45751\AppData\Local\Programs\Python\Python313\python.exe -m venv .venv`；`setup_env.cmd` 在 cmd 中中文注释乱码会失败，直接手动执行其命令。
 - 台词 `script.yaml`（8段，约2分40秒），画面 `motion/scenes.js`，截图放 `motion/img/`（在 makeScenes 里 new Image 并在 index.html 中 decode 后再 READY）。
 - 命令：`.venv\Scripts\python.exe motion_prep.py`（配音+时间轴）→ `--stills "..."` 静帧检查 → `--render --out 讲解视频_vN.mp4`（约6分钟）。
 - 交付：`交付/讲解视频_基于大语言模型智能体的法律咨询系统.mp4`（2026-11-11 重新渲染了片头标题和开场配音）、`交付/讲解视频_口播文字稿.md`。是动画讲解不是录屏，答辩时作为网络不通的备用；建议作者另录真实操作录屏。
