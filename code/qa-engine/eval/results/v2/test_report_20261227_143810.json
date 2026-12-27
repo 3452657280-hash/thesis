@@ -1,0 +1,450 @@
+{
+ "time": "2026-12-27 14:38:08",
+ "n": 40,
+ "config": {
+  "alpha": 1.0,
+  "prior": "empirical",
+  "article_samples": 120,
+  "question_weight": 2,
+  "top_k": 5,
+  "threshold": 0.15,
+  "low_confidence": 0.6,
+  "seed": 42,
+  "use_legal_dict": true,
+  "use_synonyms": true,
+  "idf_scope": "class",
+  "sublinear_tf": true,
+  "doc_title": true,
+  "pmi_weight": 0.0,
+  "legal_boost": 1.0,
+  "pivot_slope": 0.3
+ },
+ "methods": {
+  "nb_tfidf": {
+   "name": "本文方法（朴素贝叶斯+类内TF-IDF）",
+   "n": 40,
+   "acc": 0.975,
+   "top1": 0.425,
+   "top3": 0.575,
+   "top5": 0.65,
+   "mrr": 0.505,
+   "cite_ok": 0.625,
+   "cite_precision": 0.18604651162790697,
+   "avg_cited": 4.3,
+   "ms_avg": 0.49186750256922096,
+   "ms_p90": 0.6680999649688601,
+   "top3_by_cat": {
+    "labor": 0.625,
+    "consumer": 0.625,
+    "contract": 0.375,
+    "traffic": 0.625,
+    "family": 0.625
+   }
+  },
+  "oracle_tfidf": {
+   "name": "正确类别+类内TF-IDF（上限参考）",
+   "n": 40,
+   "acc": null,
+   "top1": 0.425,
+   "top3": 0.575,
+   "top5": 0.65,
+   "mrr": 0.505,
+   "cite_ok": 0.625,
+   "cite_precision": 0.1839080459770115,
+   "avg_cited": 4.35,
+   "ms_avg": 0.1710775017272681,
+   "ms_p90": 0.26400003116577864,
+   "top3_by_cat": {
+    "labor": 0.625,
+    "consumer": 0.625,
+    "contract": 0.375,
+    "traffic": 0.625,
+    "family": 0.625
+   }
+  },
+  "tfidf_all": {
+   "name": "不分类，全库TF-IDF",
+   "n": 40,
+   "acc": null,
+   "top1": 0.35,
+   "top3": 0.45,
+   "top5": 0.575,
+   "mrr": 0.42458333333333337,
+   "cite_ok": 0.575,
+   "cite_precision": 0.15577889447236182,
+   "avg_cited": 4.975,
+   "ms_avg": 2.4649775034049526,
+   "ms_p90": 0.47220010310411453,
+   "top3_by_cat": {
+    "labor": 0.5,
+    "consumer": 0.625,
+    "contract": 0.25,
+    "traffic": 0.25,
+    "family": 0.625
+   }
+  },
+  "nb_bm25": {
+   "name": "朴素贝叶斯+类内BM25",
+   "n": 40,
+   "acc": 0.975,
+   "top1": 0.375,
+   "top3": 0.475,
+   "top5": 0.6,
+   "mrr": 0.4454166666666667,
+   "cite_ok": 0.6,
+   "cite_precision": 0.155,
+   "avg_cited": 5.0,
+   "ms_avg": 0.21956248965580016,
+   "ms_p90": 0.3385999007150531,
+   "top3_by_cat": {
+    "labor": 0.625,
+    "consumer": 0.625,
+    "contract": 0.25,
+    "traffic": 0.25,
+    "family": 0.625
+   }
+  },
+  "bm25_all": {
+   "name": "全库BM25",
+   "n": 40,
+   "acc": null,
+   "top1": 0.4,
+   "top3": 0.5,
+   "top5": 0.575,
+   "mrr": 0.46208333333333335,
+   "cite_ok": 0.575,
+   "cite_precision": 0.155,
+   "avg_cited": 5.0,
+   "ms_avg": 0.37641250528395176,
+   "ms_p90": 0.570200034417212,
+   "top3_by_cat": {
+    "labor": 0.75,
+    "consumer": 0.625,
+    "contract": 0.25,
+    "traffic": 0.25,
+    "family": 0.625
+   }
+  },
+  "keyword_all": {
+   "name": "全库关键词匹配",
+   "n": 40,
+   "acc": null,
+   "top1": 0.275,
+   "top3": 0.425,
+   "top5": 0.475,
+   "mrr": 0.35000000000000003,
+   "cite_ok": 0.475,
+   "cite_precision": 0.13,
+   "avg_cited": 5.0,
+   "ms_avg": 0.668745010625571,
+   "ms_p90": 0.9459001012146473,
+   "top3_by_cat": {
+    "labor": 0.5,
+    "consumer": 0.625,
+    "contract": 0.25,
+    "traffic": 0.125,
+    "family": 0.625
+   }
+  }
+ },
+ "ablation": {
+  "不加载法律术语词典": {
+   "name": "本文方法（朴素贝叶斯+类内TF-IDF）",
+   "n": 40,
+   "acc": 0.95,
+   "top1": 0.425,
+   "top3": 0.575,
+   "top5": 0.65,
+   "mrr": 0.51625,
+   "cite_ok": 0.625,
+   "cite_precision": 0.18562874251497005,
+   "avg_cited": 4.175,
+   "ms_avg": 0.4180825053481385,
+   "ms_p90": 0.6312999175861478,
+   "top3_by_cat": {
+    "labor": 0.5,
+    "consumer": 0.75,
+    "contract": 0.375,
+    "traffic": 0.625,
+    "family": 0.625
+   }
+  },
+  "不做同义词扩展": {
+   "name": "本文方法（朴素贝叶斯+类内TF-IDF）",
+   "n": 40,
+   "acc": 0.9,
+   "top1": 0.325,
+   "top3": 0.475,
+   "top5": 0.5,
+   "mrr": 0.3979166666666667,
+   "cite_ok": 0.45,
+   "cite_precision": 0.16,
+   "avg_cited": 3.125,
+   "ms_avg": 0.3354424989083782,
+   "ms_p90": 0.44139998499304056,
+   "top3_by_cat": {
+    "labor": 0.5,
+    "consumer": 0.375,
+    "contract": 0.375,
+    "traffic": 0.625,
+    "family": 0.5
+   }
+  },
+  "不先分类（全库TF-IDF）": {
+   "name": "不分类，全库TF-IDF",
+   "n": 40,
+   "acc": null,
+   "top1": 0.35,
+   "top3": 0.45,
+   "top5": 0.575,
+   "mrr": 0.42458333333333337,
+   "cite_ok": 0.575,
+   "cite_precision": 0.15577889447236182,
+   "avg_cited": 4.975,
+   "ms_avg": 2.4649775034049526,
+   "ms_p90": 0.47220010310411453,
+   "top3_by_cat": {
+    "labor": 0.5,
+    "consumer": 0.625,
+    "contract": 0.25,
+    "traffic": 0.25,
+    "family": 0.625
+   }
+  },
+  "完整方法": {
+   "name": "本文方法（朴素贝叶斯+类内TF-IDF）",
+   "n": 40,
+   "acc": 0.975,
+   "top1": 0.425,
+   "top3": 0.575,
+   "top5": 0.65,
+   "mrr": 0.505,
+   "cite_ok": 0.625,
+   "cite_precision": 0.18604651162790697,
+   "avg_cited": 4.3,
+   "ms_avg": 0.49186750256922096,
+   "ms_p90": 0.6680999649688601,
+   "top3_by_cat": {
+    "labor": 0.625,
+    "consumer": 0.625,
+    "contract": 0.375,
+    "traffic": 0.625,
+    "family": 0.625
+   }
+  }
+ },
+ "classification": {
+  "accuracy": 0.975,
+  "confusion": {
+   "labor": {
+    "labor": 8,
+    "consumer": 0,
+    "contract": 0,
+    "traffic": 0,
+    "family": 0
+   },
+   "consumer": {
+    "labor": 0,
+    "consumer": 7,
+    "contract": 1,
+    "traffic": 0,
+    "family": 0
+   },
+   "contract": {
+    "labor": 0,
+    "consumer": 0,
+    "contract": 8,
+    "traffic": 0,
+    "family": 0
+   },
+   "traffic": {
+    "labor": 0,
+    "consumer": 0,
+    "contract": 0,
+    "traffic": 8,
+    "family": 0
+   },
+   "family": {
+    "labor": 0,
+    "consumer": 0,
+    "contract": 0,
+    "traffic": 0,
+    "family": 8
+   }
+  },
+  "per_class": {
+   "labor": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "consumer": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333333333333333
+   },
+   "contract": {
+    "precision": 0.8888888888888888,
+    "recall": 1.0,
+    "f1": 0.9411764705882353
+   },
+   "traffic": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "family": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "names": {
+   "labor": "劳动",
+   "consumer": "消费",
+   "contract": "合同借贷",
+   "traffic": "交通事故",
+   "family": "婚姻家庭"
+  }
+ },
+ "nonlegal": {
+  "n": 10,
+  "rejected": 10,
+  "details": [
+   {
+    "id": "51",
+    "question": "今天天气怎么样？",
+    "status": "rejected",
+    "tokens": [
+     "今天天气"
+    ]
+   },
+   {
+    "id": "52",
+    "question": "帮我写一首关于春天的诗。",
+    "status": "rejected",
+    "tokens": [
+     "一首",
+     "春天"
+    ]
+   },
+   {
+    "id": "53",
+    "question": "推荐几本好看的科幻小说。",
+    "status": "rejected",
+    "tokens": [
+     "推荐",
+     "几本",
+     "好看",
+     "科幻小说"
+    ]
+   },
+   {
+    "id": "54",
+    "question": "Python里怎么反转一个列表？",
+    "status": "rejected",
+    "tokens": [
+     "Python",
+     "反转",
+     "列表"
+    ]
+   },
+   {
+    "id": "55",
+    "question": "红烧肉怎么做比较好吃？",
+    "status": "rejected",
+    "tokens": [
+     "红烧肉",
+     "好吃"
+    ]
+   },
+   {
+    "id": "56",
+    "question": "明天的股票会涨吗？",
+    "status": "rejected",
+    "tokens": [
+     "明天",
+     "股票"
+    ]
+   },
+   {
+    "id": "57",
+    "question": "帮我翻译一句英文：How are you?",
+    "status": "rejected",
+    "tokens": [
+     "翻译",
+     "一句",
+     "英文",
+     "How",
+     "are",
+     "you"
+    ]
+   },
+   {
+    "id": "58",
+    "question": "怎么快速减肥？",
+    "status": "rejected",
+    "tokens": [
+     "快速",
+     "减肥"
+    ]
+   },
+   {
+    "id": "59",
+    "question": "世界上最高的山是哪座？",
+    "status": "rejected",
+    "tokens": [
+     "世界",
+     "最高"
+    ]
+   },
+   {
+    "id": "60",
+    "question": "讲一个笑话吧。",
+    "status": "rejected",
+    "tokens": [
+     "笑话"
+    ]
+   }
+  ]
+ },
+ "llm_direct": {
+  "n": 40,
+  "cite_ok": 0.9,
+  "human_correct": 0.8,
+  "avg_cited": 3.65,
+  "external_questions": 28,
+  "external_citations": 42,
+  "six_law_citations_exist": 104,
+  "ms_avg": 14492.525,
+  "ms_p90": 16829.0
+ },
+ "llm_with_kb": {
+  "n": 40,
+  "cite_ok": 0.925,
+  "human_correct": 0.95,
+  "avg_cited": 2.4,
+  "external_questions": 7,
+  "external_citations": 13,
+  "six_law_citations_exist": 83,
+  "ms_avg": 12895.2,
+  "ms_p90": 16103.0
+ },
+ "timing": {
+  "avg_ms": 0.28949875,
+  "max_ms": 0.6167,
+  "p90_ms": 0.38715,
+  "stages_avg_ms": {
+   "preprocess": 0.074815,
+   "classify": 0.01937625,
+   "retrieve": 0.17747,
+   "assemble": 0.0178725,
+   "total": 0.28949875
+  },
+  "repeat": 20
+ },
+ "citation_exact": {
+  "total": 172,
+  "exact": 172
+ }
+}

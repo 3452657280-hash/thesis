@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: legal-consult-server
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  config:
+    import:
+      - optional:classpath:application-local.yml
+      - optional:file:./application-local.yml
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: always
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: ${JWT_SECRET:legal-consult-system-jwt-secret-key-please-change-in-production-2026}
+  expire-hours: 24
+
+# 问答算法服务（code/qa-engine，自实现的分词、朴素贝叶斯分类与 TF-IDF 检索）
+qa:
+  base-url: ${QA_BASE_URL:http://localhost:8090}
+  token: ${QA_SERVICE_TOKEN:}
+  connect-timeout-ms: 3000
+  read-timeout-ms: 30000
+  # 大模型润色：默认关闭；开启后仍由算法服务校验引用条文，校验不过退回模板答复
+  polish-enabled: ${QA_POLISH_ENABLED:false}
+
+app:
+  cors-origins: http://localhost:5180
+  file-dir: ./files
+
+logging:
+  level:
+    com.legal.consult: info
