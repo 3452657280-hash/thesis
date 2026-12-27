@@ -1,3 +1,0 @@
-edge-tts>=7.0
-truststore>=0.10
-PyYAML>=6.0

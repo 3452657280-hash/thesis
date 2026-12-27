@@ -1,6 +1,0 @@
-target/
-application-local.yml
-.idea/
-*.iml
-.vscode/
-*.log
